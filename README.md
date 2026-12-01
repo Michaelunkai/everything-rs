@@ -90,17 +90,13 @@ GUI keys: type to search · `Enter` open · `Ctrl+Enter` reveal in Explorer · `
 
 ## Install
 
-**Download** `everything-rs.exe` from [GitHub Releases](https://github.com/Michaelunkai/everything-rs/releases) — no installer, no dependencies, 0.6 MB. Run it elevated for instant MFT indexing; run it plain and it still works (walker mode, status bar tells you).
+**Portable EXE:** Download `everything-rs.exe` from [GitHub Releases](https://github.com/Michaelunkai/everything-rs/releases) to keep using the existing portable route. The installer packages the same executable and does not change its GUI or CLI behavior. Run elevated for instant MFT indexing; run without elevation for walker mode.
 
-**Build from source** (Rust 1.77+, any Windows toolchain):
+**Windows x64 installer:** Download `everything-rs-setup-<version>.exe` from a GitHub Release. The wizard lets you select the install directory. The default is a per-user install without a UAC prompt; the installer also offers an all-users mode, which requires administrator approval. The selected directory must be writable in the chosen mode. Windows receives the normal uninstall entry.
 
-```powershell
-git clone https://github.com/Michaelunkai/everything-rs
-cd everything-rs
-cargo build --release   # → target\release\everything-rs.exe
-```
+**Build and test from source:** On Windows x64 with Rust and Inno Setup installed, run the commands in [`docs/windows-install.md`](docs/windows-install.md). The Windows GitHub Actions workflow performs formatting checks, Rust tests, release compilation, installer compilation, and an install/uninstall smoke test in a hosted runner. It uploads both EXEs as a workflow artifact. A tag matching the Cargo version (`v<version>`) publishes both files as a GitHub Release.
 
-The only dependency is `windows-sys` — no macros, no frameworks, nothing to audit but the Windows API surface.
+> Verification pending: this workflow and installer have not yet passed a GitHub Actions run. Use the portable EXE route until the Windows artifact is produced by a successful run.
 
 ## Troubleshooting
 
